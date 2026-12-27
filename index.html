@@ -6,30 +6,113 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Historia académica - UNaF</title>
 <link rel="stylesheet" href="estilos.css">
+
+<style>
+/* Ventana emergente personalizada */
+
+.popup-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+
+.popup-box {
+  width: 340px;
+  max-width: 100%;
+  padding: 25px;
+  background: white;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+  font-family: Arial, sans-serif;
+  animation: aparecer 0.2s ease;
+}
+
+.popup-icon {
+  width: 42px;
+  height: 42px;
+  margin: auto;
+  border: 2px solid #398da8;
+  border-radius: 50%;
+  color: #398da8;
+  font-size: 27px;
+  line-height: 38px;
+  font-weight: bold;
+}
+
+.popup-box h3 {
+  color: #398da8;
+  margin: 15px 0 10px;
+  font-size: 19px;
+}
+
+.popup-box p {
+  color: #555;
+  line-height: 1.5;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.popup-box button {
+  background: #398da8;
+  color: white;
+  border: none;
+  padding: 10px 28px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.popup-box button:hover {
+  background: #28748d;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+</style>
 </head>
+
 <body>
 
 <header class="topline">UNaF</header>
 
 <nav class="navbar">
   <button class="user-menu" onclick="noDisponible()">♟ ⌄</button>
+
   <a href="#" onclick="noDisponible()">Inscripción a materias</a>
   <a href="#" onclick="noDisponible()">Inscripción a exámenes</a>
   <a href="#" onclick="noDisponible()">Reportes ▾</a>
   <a href="#" onclick="noDisponible()">Encuestas ▾</a>
   <a href="#" onclick="noDisponible()">Trámites ▾</a>
   <a href="#" onclick="noDisponible()">Mis datos personales</a>
+
   <button class="exit-button" onclick="noDisponible()">↪</button>
 </nav>
 
 <main class="page">
 
 <aside class="filters">
+
   <div class="filter-top">Filtrar por:</div>
+
   <a class="all-link" href="#" onclick="noDisponible()">Todos / Ninguno</a>
 
   <section class="filter-group">
     <h2>Cursadas</h2>
+
     <label><input type="checkbox" onclick="noDisponible()"> Promocionada</label>
     <label><input type="checkbox" onclick="noDisponible()"> Aprobada</label>
     <label><input type="checkbox" onclick="noDisponible()"> Desaprobada</label>
@@ -39,6 +122,7 @@
 
   <section class="filter-group">
     <h2>Exámenes</h2>
+
     <label><input type="checkbox" onclick="noDisponible()"> Aprobado</label>
     <label><input type="checkbox" onclick="noDisponible()"> Desaprobado</label>
     <label><input type="checkbox" onclick="noDisponible()"> Ausente</label>
@@ -46,11 +130,13 @@
 
   <section class="filter-group">
     <h2>Reconocimientos</h2>
+
     <label><input type="checkbox" onclick="noDisponible()"> Equivalencias aprobadas</label>
     <label><input type="checkbox" onclick="noDisponible()"> Equivalencias desaprobadas</label>
     <label><input type="checkbox" onclick="noDisponible()"> Aprobaciones por resolución</label>
     <label><input type="checkbox" onclick="noDisponible()"> Créditos</label>
   </section>
+
 </aside>
 
 <section class="content">
@@ -58,12 +144,22 @@
 <h1>Historia académica</h1>
 
 <div class="toolbar">
+
   <span>Ver por</span>
+
   <button class="view-button active" onclick="noDisponible()">Año</button>
-  <button class="view-button" onclick="noDisponible()">Actividad/Reconocimiento</button>
-  <input class="search" type="search"
-  placeholder="Ingrese texto a buscar..."
-  onclick="noDisponible()">
+
+  <button class="view-button" onclick="noDisponible()">
+    Actividad/Reconocimiento
+  </button>
+
+  <input
+    class="search"
+    type="search"
+    placeholder="Ingrese texto a buscar..."
+    onclick="noDisponible()"
+  >
+
 </div>
 
 <div class="subject-list">
@@ -127,10 +223,45 @@
 </section>
 </main>
 
+<!-- VENTANA EMERGENTE -->
+
+<div id="mensaje-popup" class="popup-overlay">
+
+  <div class="popup-box">
+
+    <div class="popup-icon">!</div>
+
+    <h3>Atención</h3>
+
+    <p>
+      Esta opción no está disponible por el momento,
+      tráfico en la red.
+    </p>
+
+    <button onclick="cerrarMensaje()">Aceptar</button>
+
+  </div>
+
+</div>
+
 <script>
+
 function noDisponible() {
-  alert("Esta opción no está disponible por el momento, tráfico en la red");
+  document.getElementById("mensaje-popup").style.display = "flex";
 }
+
+function cerrarMensaje() {
+  document.getElementById("mensaje-popup").style.display = "none";
+}
+
+// Cerrar al hacer clic fuera de la ventana
+
+document.getElementById("mensaje-popup").addEventListener("click", function(event) {
+  if (event.target === this) {
+    cerrarMensaje();
+  }
+});
+
 </script>
 
 </body>
