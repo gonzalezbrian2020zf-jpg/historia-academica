@@ -1,93 +1,137 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Historia académica - SIU Guaraní UNaF</title>
-  <link rel="stylesheet" href="estilos.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Historia académica - UNaF</title>
+<link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-  <header class="topline">UNaF</header>
 
-  <nav class="navbar" aria-label="Navegación principal">
-    <button class="user-menu" aria-label="Menú de usuario">♟ <span>⌄</span></button>
-    <a href="#" class="nav-link">Inscripción a materias</a>
-    <a href="#" class="nav-link">Inscripción a exámenes</a>
-    <a href="#" class="nav-link">Reportes <span class="caret">▾</span></a>
-    <a href="#" class="nav-link">Encuestas <span class="caret">▾</span></a>
-    <a href="#" class="nav-link">Trámites <span class="caret">▾</span></a>
-    <a href="#" class="nav-link">Mis datos personales</a>
-    <button class="mail-button" aria-label="Mensajes recibidos">✉ <small>2</small></button>
-    <button class="exit-button" aria-label="Salir">↪</button>
-  </nav>
+<header class="topline">UNaF</header>
 
-  <main class="page">
-    <aside class="filters">
-      <div class="filter-top">Filtrar por:</div>
-      <a class="all-link" href="#">Todos / Ninguno</a>
+<nav class="navbar">
+  <button class="user-menu" onclick="noDisponible()">♟ ⌄</button>
+  <a href="#" onclick="noDisponible()">Inscripción a materias</a>
+  <a href="#" onclick="noDisponible()">Inscripción a exámenes</a>
+  <a href="#" onclick="noDisponible()">Reportes ▾</a>
+  <a href="#" onclick="noDisponible()">Encuestas ▾</a>
+  <a href="#" onclick="noDisponible()">Trámites ▾</a>
+  <a href="#" onclick="noDisponible()">Mis datos personales</a>
+  <button class="exit-button" onclick="noDisponible()">↪</button>
+</nav>
 
-      <section class="filter-group">
-        <h2>Cursadas</h2>
-        <label><input type="checkbox" checked> Promocionada</label>
-        <label><input type="checkbox"> Aprobada</label>
-        <label><input type="checkbox"> Desaprobada</label>
-        <label><input type="checkbox"> Ausente / Libre</label>
-        <label><input type="checkbox"> En curso</label>
-      </section>
+<main class="page">
 
-      <section class="filter-group">
-        <h2>Exámenes</h2>
-        <label><input type="checkbox" checked> Aprobado</label>
-        <label><input type="checkbox"> Desaprobado</label>
-        <label><input type="checkbox"> Ausente</label>
-      </section>
+<aside class="filters">
+  <div class="filter-top">Filtrar por:</div>
+  <a class="all-link" href="#" onclick="noDisponible()">Todos / Ninguno</a>
 
-      <section class="filter-group">
-        <h2>Reconocimientos</h2>
-        <label><input type="checkbox" checked> Equivalencias aprobadas</label>
-        <label><input type="checkbox"> <em>Equivalencias desaprobadas</em></label>
-        <label><input type="checkbox" checked> Aprobaciones por resolución</label>
-        <label><input type="checkbox"> Créditos</label>
-      </section>
-    </aside>
+  <section class="filter-group">
+    <h2>Cursadas</h2>
+    <label><input type="checkbox" onclick="noDisponible()"> Promocionada</label>
+    <label><input type="checkbox" onclick="noDisponible()"> Aprobada</label>
+    <label><input type="checkbox" onclick="noDisponible()"> Desaprobada</label>
+    <label><input type="checkbox" onclick="noDisponible()"> Ausente / Libre</label>
+    <label><input type="checkbox" onclick="noDisponible()"> En curso</label>
+  </section>
 
-    <section class="content">
-      <h1>Historia académica</h1>
+  <section class="filter-group">
+    <h2>Exámenes</h2>
+    <label><input type="checkbox" onclick="noDisponible()"> Aprobado</label>
+    <label><input type="checkbox" onclick="noDisponible()"> Desaprobado</label>
+    <label><input type="checkbox" onclick="noDisponible()"> Ausente</label>
+  </section>
 
-      <div class="toolbar">
-        <span>Ver por</span>
-        <button class="view-button active">Año</button>
-        <button class="view-button">Actividad/Reconocimiento</button>
-        <input class="search" type="search" placeholder="Ingrese texto a buscar..." aria-label="Buscar">
-      </div>
+  <section class="filter-group">
+    <h2>Reconocimientos</h2>
+    <label><input type="checkbox" onclick="noDisponible()"> Equivalencias aprobadas</label>
+    <label><input type="checkbox" onclick="noDisponible()"> Equivalencias desaprobadas</label>
+    <label><input type="checkbox" onclick="noDisponible()"> Aprobaciones por resolución</label>
+    <label><input type="checkbox" onclick="noDisponible()"> Créditos</label>
+  </section>
+</aside>
 
-      <div class="subject-list">
-        <article class="subject">
-          <h2>ALGEBRA (104)</h2>
-          <p><strong>Examen - 7 (Siete)</strong> Aprobado 02/07/2026 <a href="#">· Detalle</a></p>
-        </article>
-        <article class="subject">
-          <h2>INGLES TECNICO 1 (103)</h2>
-          <p><strong>Examen - 9 (Nueve)</strong> Aprobado 03/08/2026 <a href="#">· Detalle</a></p>
-        </article>
-        <article class="subject">
-          <h2>INGLES TECNICO 2 (203)</h2>
-          <p><strong>Examen - 8 (Ocho)</strong> Aprobado 24/11/2026 <a href="#">· Detalle</a></p>
-        </article>
-        <article class="subject">
-          <h2>PRACTICA PROFESIONALIZANTE 1 (109)</h2>
-          <p><strong>Examen - 9 (Nueve)</strong> Aprobado 12/12/2025 <a href="#">· Detalle</a></p>
-        </article>
-        <article class="subject">
-          <h2>PROBLEMATICAS SOCIALES, ECONOMICAS Y POLITICAS (101)</h2>
-          <p><strong>Examen - 8 (Ocho)</strong> Aprobado 30/06/2026 <a href="#">· Detalle</a></p>
-        </article>
-        <article class="subject">
-          <h2>PROGRAMACION 1 (107)</h2>
-          <p><strong>Examen - 10 (Diez)</strong> Aprobado 09/12/2025 <a href="#">· Detalle</a></p>
-        </article>
-      </div>
-    </section>
-  </main>
+<section class="content">
+
+<h1>Historia académica</h1>
+
+<div class="toolbar">
+  <span>Ver por</span>
+  <button class="view-button active" onclick="noDisponible()">Año</button>
+  <button class="view-button" onclick="noDisponible()">Actividad/Reconocimiento</button>
+  <input class="search" type="search"
+  placeholder="Ingrese texto a buscar..."
+  onclick="noDisponible()">
+</div>
+
+<div class="subject-list">
+
+  <article class="subject">
+    <h2>ALGEBRA (104)</h2>
+    <p><strong>Examen - 7 (Siete)</strong> Aprobado 02/07/2026 <a href="#" onclick="noDisponible()">· Detalle</a></p>
+  </article>
+
+  <article class="subject">
+    <h2>INGLES TECNICO 1 (103)</h2>
+    <p><strong>Examen - 9 (Nueve)</strong> Aprobado 03/08/2026 <a href="#" onclick="noDisponible()">· Detalle</a></p>
+  </article>
+
+  <article class="subject">
+    <h2>INGLES TECNICO 2 (203)</h2>
+    <p><strong>Examen - 8 (Ocho)</strong> Aprobado 24/11/2026 <a href="#" onclick="noDisponible()">· Detalle</a></p>
+  </article>
+
+  <article class="subject">
+    <h2>PRACTICA PROFESIONALIZANTE 1 (109)</h2>
+    <p><strong>Examen - 9 (Nueve)</strong> Aprobado 12/12/2025 <a href="#" onclick="noDisponible()">· Detalle</a></p>
+  </article>
+
+  <article class="subject">
+    <h2>PROBLEMATICAS SOCIALES, ECONOMICAS Y POLITICAS (101)</h2>
+    <p><strong>Examen - 8 (Ocho)</strong> Aprobado 30/06/2026 <a href="#" onclick="noDisponible()">· Detalle</a></p>
+  </article>
+
+  <article class="subject">
+    <h2>PROGRAMACION 1 (107)</h2>
+    <p><strong>Examen - 10 (Diez)</strong> Aprobado 09/12/2025 <a href="#" onclick="noDisponible()">· Detalle</a></p>
+  </article>
+
+  <article class="subject">
+    <h2>BASE DE DATOS (108)</h2>
+    <p><strong>Examen - 8 (Ocho)</strong> Aprobado <a href="#" onclick="noDisponible()">· Detalle</a></p>
+  </article>
+
+  <article class="subject">
+    <h2>MATEMÁTICA 1 (102)</h2>
+    <p><strong>Examen - 8 (Ocho)</strong> Aprobado <a href="#" onclick="noDisponible()">· Detalle</a></p>
+  </article>
+
+  <article class="subject">
+    <h2>TECNOLOGÍA DE LA INFORMACIÓN (106)</h2>
+    <p><strong>Examen - 7 (Siete)</strong> Aprobado <a href="#" onclick="noDisponible()">· Detalle</a></p>
+  </article>
+
+  <article class="subject">
+    <h2>ANÁLISIS Y DISEÑO 1 (205)</h2>
+    <p><strong>Examen - 6 (Seis)</strong> Aprobado <a href="#" onclick="noDisponible()">· Detalle</a></p>
+  </article>
+
+  <article class="subject">
+    <h2>ADMINISTRACIÓN Y GESTIÓN 1 (105)</h2>
+    <p><strong>Examen - 8 (Ocho)</strong> Aprobado <a href="#" onclick="noDisponible()">· Detalle</a></p>
+  </article>
+
+</div>
+</section>
+</main>
+
+<script>
+function noDisponible() {
+  alert("Esta opción no está disponible por el momento, tráfico en la red");
+}
+</script>
+
 </body>
 </html>
